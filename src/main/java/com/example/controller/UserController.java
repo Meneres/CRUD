@@ -44,13 +44,9 @@ public class UserController {
                              @RequestParam String name,
                              @RequestParam String email,
                              @RequestParam Integer age) {
-        User user = userService.getUserById(id);
-        if (user != null) {
-            user.setName(name);
-            user.setEmail(email);
-            user.setAge(age);
-            userService.updateUser(user);
-        }
+        User user = new User(name, email, age);
+        user.setId(id);
+        userService.updateUser(user);
         return "redirect:/users";
     }
 
